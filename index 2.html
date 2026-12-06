@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cours de Sîra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: single centered column, cream ground, green/gold identity, bilingual FR/AR fiches */
+:root{
+  --green:#0f5c4d; --green-d:#0a3f35; --gold:#b58a35; --gold-d:#8f6b24;
+  --cream:#f6f3ea; --paper:#fffdf7; --ink:#2b2a24; --muted:#6a6557;
+  --card-green-bg:#0f5c4d; --card-gold-bg:#b58a35;
+  --line:#e4ddc9;
+  --fr:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --ar:'Noto Naskh Arabic','Amiri',serif;
+  --verse:'Amiri','Noto Naskh Arabic',serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--cream);color:var(--ink);font-family:var(--fr);line-height:1.55;margin:0}
+.gut{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:760px;margin:0 auto}
+a{color:var(--green)}
+h1,h2,h3{text-wrap:balance;margin:0}
+
+/* Mosaic band */
+.band{display:block;width:100%;height:30px}
+.ar{font-family:var(--ar);direction:rtl;unicode-bidi:isolate}
+
+/* Header */
+.header{background:var(--green);color:var(--cream);position:relative;overflow:hidden}
+.header .inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px 20px}
+.header .ttl{text-align:center;flex:1;min-width:0}
+.header .ttl .k{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#d9c98f;font-weight:600}
+.header .ttl h1{font-size:clamp(1.7rem,6vw,2.5rem);font-weight:700;letter-spacing:.01em;margin:.12em 0 .05em}
+.header .ttl .ar-ttl{font-family:var(--verse);font-size:clamp(1.3rem,5vw,1.85rem);color:#e7d9a6}
+.header .ttl .by{font-size:.82rem;color:#cfe0d6;margin-top:.5em;letter-spacing:.02em}
+.ico{flex:0 0 auto}
+.ico.l{width:46px;height:70px}
+.ico.m{width:84px;height:64px}
+@media(max-width:460px){.ico.l{width:34px;height:54px}.ico.m{width:60px;height:46px}}
+
+/* Intro + TOC */
+.intro{padding-block:22px 6px}
+.intro p{color:var(--muted);margin:.2em 0 0}
+.toc{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:16px 0 8px}
+.toc h2{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d);margin-bottom:10px}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.toc li a{display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--ink);padding:4px 2px;border-radius:8px}
+.toc li a:hover{color:var(--green)}
+.toc .n{font-family:var(--fr);font-weight:700;color:var(--gold-d);flex:0 0 auto;min-width:2.6em;font-size:.9rem}
+.toc .sep{height:1px;background:var(--line);margin:8px 0}
+.toc .fdl .n{color:var(--green)}
+
+/* Fiche */
+.fiche{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px 20px 20px;margin:26px 0;scroll-margin-top:16px;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.fiche>*+*{margin-top:16px}
+.f-head .k{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-d);font-weight:700}
+.f-head h2{font-size:clamp(1.25rem,4.3vw,1.6rem);color:var(--green);font-weight:700;margin:.15em 0 .1em}
+.f-head .ar-h{font-family:var(--verse);font-size:clamp(1.15rem,4.2vw,1.5rem);color:var(--gold-d)}
+
+/* Cartouche verse */
+.cartouche{background:linear-gradient(180deg,#f3efe0,#f8f4e8);border:1.5px solid var(--gold);border-radius:18px;padding:18px 16px;text-align:center}
+.cartouche .v{font-family:var(--verse);direction:rtl;font-size:clamp(1.5rem,6vw,2.15rem);line-height:1.9;color:var(--green-d)}
+.cartouche .t{color:var(--ink);font-size:.98rem;margin-top:10px}
+.cartouche .r{color:var(--gold-d);font-weight:600;font-size:.82rem;margin-top:6px;letter-spacing:.02em}
+
+/* Accroche */
+.accroche{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.accroche .side{background:#f4f1e6;border-radius:14px;padding:12px 14px;font-size:.97rem}
+.accroche .side.ar{font-family:var(--ar);direction:rtl;text-align:right}
+@media(max-width:560px){.accroche{grid-template-columns:1fr}}
+
+/* Points clés */
+.points{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:620px){.points{grid-template-columns:1fr}}
+.pt{border-radius:16px;padding:14px 14px 15px;display:flex;flex-direction:column;gap:7px}
+.pt .pic{font-size:1.6rem;line-height:1}
+.pt .pt-fr{font-weight:700;font-size:1.02rem}
+.pt .pt-ar{font-family:var(--ar);direction:rtl;font-size:1.05rem;font-weight:600;opacity:.95}
+.pt .tx-fr{font-size:.9rem}
+.pt .tx-ar{font-family:var(--ar);direction:rtl;font-size:.92rem;opacity:.92}
+.pt.green{background:var(--card-green-bg);color:#f3efe0}
+.pt.green .pt-ar,.pt.green .tx-ar{color:#eadf b7}
+.pt.gold{background:var(--card-gold-bg);color:#2a2410}
+.pt .hr{height:1px;background:currentColor;opacity:.22;margin:1px 0}
+
+/* Leçons */
+.lecons{background:#eef3ef;border-left:4px solid var(--green);border-radius:12px;padding:14px 16px}
+.lecons h3{font-size:.95rem;color:var(--green-d);margin-bottom:6px}
+.lecons h3 .ar{margin-right:.4em;color:var(--green)}
+.lecons .fr{font-size:.95rem}
+.lecons .ar{display:block;font-family:var(--ar);direction:rtl;text-align:right;color:var(--green-d);margin-top:8px;font-size:.95rem}
+
+/* Engagements */
+.eng h3{font-size:.95rem;color:var(--gold-d);margin-bottom:8px}
+.eng ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.eng li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;background:#faf7ee;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.eng input{margin-top:3px;width:18px;height:18px;accent-color:var(--green);flex:0 0 auto}
+.eng .txt .fr{font-size:.95rem}
+.eng .txt .ar{display:block;font-family:var(--ar);direction:rtl;text-align:right;color:var(--muted);font-size:.92rem;margin-top:3px}
+
+/* Message à retenir */
+.msg{background:#f7edd3;border:1px solid #e8d49b;border-radius:14px;padding:14px 16px}
+.msg .lab{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d);font-weight:700}
+.msg p{margin:.4em 0 0;font-size:1rem;color:#4a3d18;font-weight:500}
+
+/* Doua banner */
+.doua{background:var(--green);color:#f3efe0;border-radius:14px;padding:14px 16px;text-align:center}
+.doua .v{font-family:var(--verse);direction:rtl;font-size:clamp(1.2rem,4.6vw,1.5rem);line-height:1.8;color:#f0e7c6}
+.doua .t{font-size:.9rem;color:#d7e4db;margin-top:6px}
+
+.totop{display:inline-block;margin-top:14px;font-size:.82rem;color:var(--gold-d);text-decoration:none}
+.totop:hover{color:var(--green)}
+
+/* Femmes de lumière section */
+.fdl-head{text-align:center;margin:34px 0 4px}
+.fdl-head .k{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d);font-weight:700}
+.fdl-head h2{font-size:clamp(1.4rem,5vw,1.9rem);color:var(--green);font-weight:700;margin:.15em 0}
+.fdl-head .ar-h{font-family:var(--verse);font-size:1.3rem;color:var(--gold-d)}
+.fdl-head p{color:var(--muted);font-size:.92rem;margin:.4em 0 0}
+.fdl{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 16px;margin:16px 0}
+.fdl .fh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.fdl .fh .fr{font-weight:700;font-size:1.15rem;color:var(--green)}
+.fdl .fh .ar{font-family:var(--verse);font-size:1.2rem;color:var(--gold-d)}
+.fdl .tx{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fdl .tx .s{background:#f4f1e6;border-radius:12px;padding:10px 12px;font-size:.93rem}
+.fdl .tx .s.ar{font-family:var(--ar);direction:rtl;text-align:right}
+@media(max-width:560px){.fdl .tx{grid-template-columns:1fr}}
+
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:10px 0 30px}
+footer .ar{font-family:var(--verse);font-size:1rem;color:var(--gold-d)}
+</style>
+</head>
+<body>
+<!-- Mosaic pattern + icon defs -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="mosaic" width="80" height="40" patternUnits="userSpaceOnUse">
+<path d="M38,20 L27.39,23.06 L32.73,32.73 L23.06,27.39 L20,38 L16.94,27.39 L7.27,32.73 L12.61,27.39 L2,20 L12.61,16.94 L7.27,7.27 L16.94,12.61 L20,2 L23.06,12.61 L32.73,7.27 L27.39,16.94 Z" fill="#b58a35"/>
+<path d="M78,20 L67.39,23.06 L72.73,32.73 L63.06,27.39 L60,38 L56.94,27.39 L47.27,32.73 L52.61,27.39 L42,20 L52.61,16.94 L47.27,7.27 L56.94,12.61 L60,2 L63.06,12.61 L72.73,7.27 L67.39,16.94 Z" fill="#0f5c4d"/>
+</pattern>
+</defs></svg>
+
+<svg class="band" preserveAspectRatio="none" aria-hidden="true"><rect width="100%" height="100%" fill="url(#mosaic)"/></svg>
+
+<header class="header">
+  <div class="inner gut wrap">
+    <svg class="ico l" viewBox="0 0 48 72" aria-hidden="true">
+      <line x1="24" y1="1" x2="24" y2="9" stroke="#e7d9a6" stroke-width="2"/>
+      <circle cx="24" cy="12" r="3" fill="none" stroke="#e7d9a6" stroke-width="2"/>
+      <path d="M15 20 Q24 13 33 20 Z" fill="#e7d9a6"/>
+      <path d="M15 21 L33 21 L30 52 L18 52 Z" fill="#b58a35" stroke="#e7d9a6" stroke-width="1.5"/>
+      <line x1="20" y1="24" x2="20" y2="49" stroke="#e7d9a6" stroke-width="1"/>
+      <line x1="24" y1="24" x2="24" y2="49" stroke="#e7d9a6" stroke-width="1"/>
+      <line x1="28" y1="24" x2="28" y2="49" stroke="#e7d9a6" stroke-width="1"/>
+      <path d="M18 52 L30 52 L27 59 L21 59 Z" fill="#e7d9a6"/>
+      <circle cx="24" cy="64" r="2.5" fill="#e7d9a6"/>
+    </svg>
+    <div class="ttl">
+      <div class="k">La Sîra dans nos vies</div>
+      <h1>Cours de Sîra</h1>
+      <div class="ar-ttl">السيرة في حياتنا</div>
+      <div class="by">Brahim Saadan</div>
+    </div>
+    <svg class="ico m" viewBox="0 0 96 64" aria-hidden="true">
+      <rect x="10" y="24" width="6" height="36" fill="#cfe0d6"/>
+      <path d="M10 24 Q13 16 16 24 Z" fill="#e7d9a6"/><line x1="13" y1="12" x2="13" y2="16" stroke="#e7d9a6" stroke-width="1.5"/>
+      <rect x="80" y="24" width="6" height="36" fill="#cfe0d6"/>
+      <path d="M80 24 Q83 16 86 24 Z" fill="#e7d9a6"/><line x1="83" y1="12" x2="83" y2="16" stroke="#e7d9a6" stroke-width="1.5"/>
+      <rect x="26" y="38" width="44" height="22" fill="#cfe0d6"/>
+      <path d="M28 40 Q28 16 48 14 Q68 16 68 40 Z" fill="#e7d9a6"/>
+      <path d="M48 6 a4 4 0 1 0 2.5 7.1 a3.2 3.2 0 1 1 -2.5 -7.1 Z" fill="#e7d9a6"/>
+      <path d="M43 60 L43 50 Q48 45 53 50 L53 60 Z" fill="#0a3f35"/>
+    </svg>
+  </div>
+</header>
+<svg class="band" preserveAspectRatio="none" aria-hidden="true"><rect width="100%" height="100%" fill="url(#mosaic)"/></svg>
+
+<main class="wrap gut" id="top">
+
+  <section class="intro">
+    <p>Les fiches du cours, la plus récente en premier. Chaque fiche est bilingue français / arabe : verset ou hadith, points clés, leçons pour nos vies, engagements de la semaine et doua.</p>
+    <nav class="toc" aria-label="Sommaire">
+      <h2>Sommaire</h2>
+      <ol>
+        <li><a href="#s11"><span class="n">S. 11</span><span>Les pactes d'al-'Aqaba : l'alliance qui prépare la Hijra</span></a></li>
+        <li><a href="#s10"><span class="n">S. 10</span><span>Tâ'if et al-Isrâ' wal-Mi'râj</span></a></li>
+        <li><a href="#s9"><span class="n">S. 9</span><span>La patience face au boycott et l'année de la tristesse</span></a></li>
+        <li><a href="#s8"><span class="n">S. 8</span><span>L'émigration en Abyssinie : la terre d'Allah est vaste</span></a></li>
+        <li><a href="#s7"><span class="n">S. 7</span><span>L'appel public et les premières persécutions</span></a></li>
+        <li><a href="#s6"><span class="n">S. 6</span><span>« Lève-toi et avertis » : le début de l'appel</span></a></li>
+        <li><a href="#s5"><span class="n">S. 5</span><span>Hirâ' et la première Révélation : « Iqra' »</span></a></li>
+        <li><a href="#s4"><span class="n">S. 4</span><span>Khadîja : le foyer, premier socle de la mission</span></a></li>
+        <li><a href="#s3"><span class="n">S. 3</span><span>Al-Amîn : la confiance avant le titre</span></a></li>
+        <li><a href="#s2"><span class="n">S. 2</span><span>Une naissance dans l'épreuve : l'orphelin</span></a></li>
+        <li><a href="#s1"><span class="n">S. 1</span><span>L'Arabie avant la lumière : pourquoi un Messager ?</span></a></li>
+        <li class="sep" aria-hidden="true"></li>
+        <li class="fdl"><a href="#femmes"><span class="n">★</span><span>Femmes de lumière — Âsiya, Maryam, 'Â'isha, Hafsa, Umm Salama</span></a></li>
+      </ol>
+    </nav>
+  </section>
+
+  <!-- ===================== SÉANCE 11 ===================== -->
+  <article class="fiche" id="s11">
+    <div class="f-head">
+      <div class="k">Séance 11</div>
+      <h2>Les pactes d'al-'Aqaba : l'alliance qui prépare la Hijra</h2>
+      <div class="ar-h">بيعتا العقبة</div>
+    </div>
+    <div class="cartouche">
+      <div class="v">إِنَّ الَّذِينَ يُبَايِعُونَكَ إِنَّمَا يُبَايِعُونَ اللَّهَ ۚ يَدُ اللَّهِ فَوْقَ أَيْدِيهِمْ</div>
+      <div class="t">« Ceux qui te prêtent serment ne font que prêter serment à Allah : la main d'Allah est au-dessus de leurs mains. »</div>
+      <div class="r">Sourate al-Fath, 10</div>
+    </div>
+    <div class="accroche">
+      <div class="side">Après le rejet de Tâ'if, le secours vient de Yathrib : des hommes s'engagent à protéger la foi.</div>
+      <div class="side ar">بعد ردّ الطائف، يأتي النصر من يثرب: رجالٌ يعاهدون على حماية الدين.</div>
+    </div>
+    <div class="points">
+      <div class="pt green"><div class="pic">🤝</div><div class="pt-fr">Le 1ᵉʳ pacte</div><div class="pt-ar">البيعة الأولى</div><div class="hr"></div><div class="tx-fr">12 hommes de Yathrib s'engagent : n'associer rien à Allah, fuir le mal, obéir au bien.</div><div class="tx-ar">يبايع اثنا عشر رجلًا: ألا يشركوا بالله شيئًا ويطيعوا في المعروف.</div></div>
+      <div class="pt gold"><div class="pic">📖</div><div class="pt-fr">Mus'ab, l'ambassadeur</div><div class="pt-ar">مصعب السفير</div><div class="hr"></div><div class="tx-fr">Premier enseignant envoyé à Yathrib ; par lui l'islam s'y répand.</div><div class="tx-ar">أول معلّمٍ يُرسل إلى يثرب، فينتشر بها الإسلام.</div></div>
+      <div class="pt green"><div class="pic">🛡️</div><div class="pt-fr">Le 2ᵉ pacte</div><div class="pt-ar">البيعة الثانية</div><div class="hr"></div><div class="tx-fr">73 hommes et 2 femmes jurent de protéger le Prophète ﷺ : la Hijra s'ouvre.</div><div class="tx-ar">يبايع ثلاثةٌ وسبعون رجلًا وامرأتان على الحماية، فتُفتح الهجرة.</div></div>
+    </div>
+    <div class="lecons">
+      <h3>Leçons pour nos vies <span class="ar">دروس لحياتنا</span></h3>
+      <div class="fr">La da'wa ne s'arrête jamais : une porte se ferme, Allah en ouvre une autre ; la force de la parole donnée ; un seul homme bien formé peut changer toute une ville.</div>
+      <div class="ar">الدعوة لا تتوقف: يُغلق بابٌ فيفتح الله غيره؛ قوّة العهد؛ ورجلٌ واحد مُتقِن قد يغيّر مدينةً كاملة.</div>
+    </div>
+    <div class="eng">
+      <h3>Mes engagements de la semaine · التزاماتي لهذا الأسبوع</h3>
+      <ul>
+        <li><input type="checkbox"><span class="txt"><span class="fr">Je prends un engagement concret envers ma communauté.</span><span class="ar">ألتزم التزامًا عمليًّا تجاه جماعتي.</span></span></li>
+        <li><input type="checkbox"><span class="txt"><span class="fr">Je transmets une chose utile à quelqu'un (un verset, un savoir).</span><span class="ar">أبلّغ شيئًا نافعًا لأحدٍ (آيةً أو علمًا).</span></span></li>
+        <li><input type="checkbox"><span class="txt"><span class="fr">Je tiens ma parole donnée, même petite.</span><span class="ar">أفي بعهدي ولو كان صغيرًا.</span></span></li>
+      </ul>
+    </div>
+    <div class="msg"><div class="lab">Message à retenir</div><p>Donner sa parole à Allah et la tenir : voilà le sens d'une vie de croyant.</p></div>
+    <div class="doua"><div class="v">اللّهُمَّ ارْزُقْنَا صِدْقَ العَهْدِ وَحُسْنَ الوَفَاءِ</div><div class="t">« Ô Allah, accorde-nous la sincérité de l'engagement et la beauté de la fidélité. »</div></div>
+    <a class="totop" href="#top">↑ Retour au sommaire</a>
+  </article>
+
+  <!-- ===================== SÉANCE 10 ===================== -->
+  <article class="fiche" id="s10">
+    <div class="f-head">
+      <div class="k">Séance 10</div>
+      <h2>Tâ'if et al-Isrâ' wal-Mi'râj</h2>
+      <div class="ar-h">الطائف والإسراء والمعراج</div>
+    </div>
+    <div class="cartouche">
+      <div class="v">سُبْحَانَ الَّذِي أَسْرَىٰ بِعَبْدِهِ لَيْلًا مِّنَ الْمَسْجِدِ الْحَرَامِ إِلَى الْمَسْجِدِ الْأَقْصَى</div>
+      <div class="t">« Gloire à Celui qui fit voyager de nuit Son serviteur, de la Mosquée sacrée à la Mosquée al-Aqsâ dont Nous avons béni les alentours. »</div>
+      <div class="r">Sourate al-Isrâ', 1</div>
+    </div>
+    <div class="accroche">
+      <div class="side">Après l'épreuve de Tâ'if, Allah élève Son Messager au-dessus des cieux.</div>
+      <div class="side ar">بعد محنة الطائف، يرفع الله رسوله فوق السماوات.</div>
+    </div>
+    <div class="points">
+      <div class="pt green"><div class="pic">🌧️</div><div class="pt-fr">L'épreuve de Tâ'if</div><div class="pt-ar">محنة الطائف</div><div class="hr"></div><div class="tx-fr">Rejeté et lapidé, il ne maudit pas et espère leur descendance.</div><div class="tx-ar">رُدّ وأُدمي، فلم يدعُ عليهم بل رجا ذرّيّتهم.</div></div>
+      <div class="pt gold"><div class="pic">🌙</div><div class="pt-fr">Le voyage nocturne</div><div class="pt-ar">الإسراء</div><div class="hr"></div><div class="tx-fr">De la Mecque à al-Aqsâ, première qibla des musulmans.</div><div class="tx-ar">من مكة إلى الأقصى، أولى القبلتين.</div></div>
+      <div class="pt green"><div class="pic">🕊️</div><div class="pt-fr">Le don de la prière</div><div class="pt-ar">فريضة الصلاة</div><div class="hr"></div><div class="tx-fr">Du Mi'râj, il rapporte les cinq prières : lien direct avec Allah.</div><div class="tx-ar">من المعراج جاءت الصلوات الخمس، صلةٌ بالله.</div></div>
+    </div>
+    <div class="lecons">
+      <h3>Leçons pour nos vies <span class="ar">دروس لحياتنا</span></h3>
+      <div class="fr">Après la plus grande peine vient le plus grand honneur ; la prière est notre mi'râj quotidien ; ne jamais désespérer de la miséricorde.</div>
+      <div class="ar">بعد أشدّ الألم يأتي أعظم التكريم؛ الصلاة معراجنا اليومي؛ لا نقنط من رحمة الله أبدًا.</div>
+    </div>
+    <div class="eng">
+      <h3>Mes engagements de la semaine · التزاماتي لهذا الأسبوع</h3>
+      <ul>
+        <li><input type="checkbox"><span class="txt"><span class="fr">Je soigne mes cinq prières à l'heure.</span><span class="ar">أحافظ على الصلوات الخمس في وقتها.</span></span></li>
+        <li><input type="checkbox"><span class="txt"><span class="fr">Face à l'injustice, je réponds par la patience, pas la vengeance.</span><span class="ar">أقابل الأذى بالصبر لا بالانتقام.</span></span></li>
+        <li><input type="checkbox"><span class="txt"><span class="fr">Je fais une doua sincère dans ma prostration.</span><span class="ar">أدعو بصدقٍ في سجودي.</span></span></li>
+      </ul>
+    </div>
+    <div class="msg"><div class="lab">Message à retenir</div><p>La prière est le mi'râj du croyant : cinq rendez-vous par jour avec Celui qui n'abandonne jamais.</p></div>
+    <div class="doua"><div class="v">اللّهُمَّ إِنِّي أَعُوذُ بِرِضَاكَ مِنْ سَخَطِكَ، وَإِلَيْكَ أَشْكُو ضَعْفَ قُوَّتِي</div><div class="t">« Ô Allah, je recherche Ton agrément contre Ta colère ; à Toi je me plains de ma faiblesse. »</div></div>
+    <a class="totop" href="#top">↑ Retour au sommaire</a>
+  </article>
+
+  <!-- ===================== SÉANCE 9 ===================== -->
+  <article class="fiche" id="s9">
+    <div class="f-head"><div class="k">Séance 9</div><h2>La patience face au boycott et l'année de la tristesse</h2><div class="ar-h">الصبر على الحصار وعام الحزن</div></div>
+    <div class="cartouche">
+      <div class="v">فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا</div>
+      <div class="t">« À côté de la difficulté est, certes, une facilité ! À côté de la difficulté est, certes, une facilité ! »</div>
+      <div class="r">Sourate ash-Sharh, 5-6</div>
+    </div>
+    <div class="accroche"><div class="side">Trois ans de faim, puis la perte des deux êtres les plus chers — et pourtant la foi tient.</div><div class="side ar">ثلاث سنين من الجوع، ثم فقد أحبّ الناس — ويبقى الإيمان ثابتًا.</div></div>
+    <div class="points">
+      <div class="pt green"><div class="pic">📜</div><div class="pt-fr">Le boycott (sahîfa)</div><div class="pt-ar">صحيفة المقاطعة</div><div class="hr"></div><div class="tx-fr">Quraysh affiche un pacte : ni commerce, ni mariage. Les termites le rongent, sauf le nom d'Allah.</div><div class="tx-ar">علّقت قريش صحيفة المقاطعة، فأكلتها الأرضة إلا اسم الله.</div></div>
+      <div class="pt gold"><div class="pic">🌧️</div><div class="pt-fr">L'année de la tristesse</div><div class="pt-ar">عام الحزن</div><div class="hr"></div><div class="tx-fr">Mort d'Abû Tâlib puis de Khadîja la même année.</div><div class="tx-ar">وفاة أبي طالب ثم خديجة في العام نفسه.</div></div>
+      <div class="pt green"><div class="pic">🤲</div><div class="pt-fr">La patience constante</div><div class="pt-ar">الصبر الجميل</div><div class="hr"></div><div class="tx-fr">Il ne cède pas ; l'épreuve précède toujours le soulagement.</div><div class="tx-ar">لم يستسلم؛ فبعد العسر يسر.</div></div>
+    </div>
+    <div class="lecons"><h3>Leçons pour nos vies <span class="ar">دروس لحياتنا</span></h3><div class="fr">Les épreuves purifient et élèvent ; après la nuit la plus noire vient l'aube ; s'attacher à Allah quand les appuis humains disparaissent.</div><div class="ar">الابتلاء يُطهّر ويرفع؛ بعد أحلك الليل يأتي الفجر؛ نتعلّق بالله حين تزول الأسباب.</div></div>
+    <div class="eng"><h3>Mes engagements de la semaine · التزاماتي لهذا الأسبوع</h3><ul>
+      <li><input type="checkbox"><span class="txt"><span class="fr">Quand une épreuve me frappe, je dis « innâ lillâh » et je patiente.</span><span class="ar">عند المصيبة أقول «إنا لله» وأصبر.</span></span></li>
+      <li><input type="checkbox"><span class="txt"><span class="fr">Je soutiens une famille dans le besoin cette semaine.</span><span class="ar">أعين أسرةً محتاجةً هذا الأسبوع.</span></span></li>
+      <li><input type="checkbox"><span class="txt"><span class="fr">Je ne coupe pas les liens, même avec qui me blesse.</span><span class="ar">لا أقطع الرحم ولو أساء إليّ.</span></span></li>
+    </ul></div>
+    <div class="msg"><div class="lab">Message à retenir</div><p>Après le plus dur des hivers, Allah fait toujours lever un printemps. Ne désespère jamais.</p></div>
+    <div class="doua"><div class="v">اللّهُمَّ أَجِرْنِي فِي مُصِيبَتِي وَاخْلُفْ لِي خَيْرًا مِنْهَا</div><div class="t">« Ô Allah, récompense-moi dans mon épreuve et remplace-la par un bien meilleur. »</div></div>
+    <a class="totop" href="#top">↑ Retour au sommaire</a>
+  </article>
+
+  <!-- ===================== SÉANCE 8 ===================== -->
+  <article class="fiche" id="s8">
+    <div class="f-head"><div class="k">Séance 8</div><h2>L'émigration en Abyssinie : la terre d'Allah est vaste</h2><div class="ar-h">الهجرة إلى الحبشة</div></div>
+    <div class="cartouche">
+      <div class="v">يَا عِبَادِيَ الَّذِينَ آمَنُوا إِنَّ أَرْضِي وَاسِعَةٌ فَإِيَّايَ فَاعْبُدُونِ</div>
+      <div class="t">« Ô Mes serviteurs qui avez cru ! Ma terre est vaste. C'est Moi donc que vous devez adorer ! »</div>
+      <div class="r">Sourate al-'Ankabût, 56</div>
+    </div>
+    <div class="accroche"><div class="side">Quand une terre étouffe la foi, la terre d'Allah reste vaste.</div><div class="side ar">إذا ضاقت أرضٌ بالإيمان، فأرض الله واسعة.</div></div>
+    <div class="points">
+      <div class="pt green"><div class="pic">🧭</div><div class="pt-fr">La première hijra</div><div class="pt-ar">أول هجرة</div><div class="hr"></div><div class="tx-fr">Un groupe de croyants émigre vers l'Abyssinie pour préserver sa foi.</div><div class="tx-ar">هاجرت طائفة من المؤمنين إلى الحبشة حفاظًا على دينها.</div></div>
+      <div class="pt gold"><div class="pic">👑</div><div class="pt-fr">Le roi juste (Négus)</div><div class="pt-ar">النجاشي الملك العادل</div><div class="hr"></div><div class="tx-fr">Un roi chrétien équitable les accueille et les protège.</div><div class="tx-ar">ملكٌ نصرانيّ عادل آواهم وحماهم.</div></div>
+      <div class="pt green"><div class="pic">🗣️</div><div class="pt-fr">Le discours de Ja'far</div><div class="pt-ar">خطبة جعفر</div><div class="hr"></div><div class="tx-fr">Ja'far décrit l'islam et récite sourate Maryam ; le roi pleure.</div><div class="tx-ar">وصف جعفرٌ الإسلام وتلا سورة مريم، فبكى الملك.</div></div>
+    </div>
+    <div class="lecons"><h3>Leçons pour nos vies <span class="ar">دروس لحياتنا</span></h3><div class="fr">Chercher un environnement qui protège sa foi ; la justice peut venir d'un non-musulman ; la parole vraie touche les cœurs sincères.</div><div class="ar">نبحث عن بيئةٍ تحمي ديننا؛ العدل قد يأتي من غير مسلم؛ الكلمة الصادقة تمسّ القلوب.</div></div>
+    <div class="eng"><h3>Mes engagements de la semaine · التزاماتي لهذا الأسبوع</h3><ul>
+      <li><input type="checkbox"><span class="txt"><span class="fr">Je choisis des fréquentations qui renforcent ma foi.</span><span class="ar">أختار صحبةً تقوّي إيماني.</span></span></li>
+      <li><input type="checkbox"><span class="txt"><span class="fr">Je dis la vérité avec sagesse et douceur.</span><span class="ar">أقول الحق بحكمةٍ ولين.</span></span></li>
+      <li><input type="checkbox"><span class="txt"><span class="fr">Je reconnais la justice, d'où qu'elle vienne.</span><span class="ar">أعترف بالعدل من أيّ جهةٍ جاء.</span></span></li>
+    </ul></div>
+    <div class="msg"><div class="lab">Message à retenir</div><p>Ta foi vaut plus que ton confort : n'hésite pas à t'éloigner de ce qui l'éteint.</p></div>
+    <div class="doua"><div class="v">اللّهُمَّ اجْعَلْ لَنَا مِنْ كُلِّ ضِيقٍ مَخْرَجًا وَمِنْ كُلِّ هَمٍّ فَرَجًا</div><div class="t">« Ô Allah, accorde-nous de toute gêne une issue et de tout souci une délivrance. »</div></div>
+    <a class="totop" href="#top">↑ Retour au sommaire</a>
+  </article>
+
+  <!-- ===================== SÉANCE 7 ===================== -->
+  <article class="fiche" id="s7">
+    <div class="f-head"><div class="k">Séance 7</div><h2>L'appel public et les premières persécutions</h2><div class="ar-h">الجهر بالدعوة وبدء الاضطهاد</div></div>
+    <div class="cartouche">
+      <div class="v">فَاصْدَعْ بِمَا تُؤْمَرُ وَأَعْرِضْ عَنِ الْمُشْرِكِينَ</div>
+      <div class="t">« Expose donc clairement ce qu'on t'a commandé et détourne-toi des associateurs. »</div>
+      <div class="r">Sourate al-Hijr, 94</div>
+    </div>
+    <div class="accroche"><div class="side">L'heure du secret est passée : la vérité se proclame au grand jour.</div><div class="side ar">انتهى زمن السرّ: يُعلَن الحقّ جهارًا.</div></div>
+    <div class="points">
+      <div class="pt green"><div class="pic">📣</div><div class="pt-fr">L'appel sur as-Safâ</div><div class="pt-ar">النداء على الصفا</div><div class="hr"></div><div class="tx-fr">Du haut de la colline, il avertit sa famille et tout Quraysh.</div><div class="tx-ar">من فوق الصفا أنذر عشيرته وقريشًا كلها.</div></div>
+      <div class="pt gold"><div class="pic">🔥</div><div class="pt-fr">Les premières persécutions</div><div class="pt-ar">أولى المحن</div><div class="hr"></div><div class="tx-fr">Bilâl, la famille de Yâsir… torturés pour leur foi.</div><div class="tx-ar">بلال وآل ياسر… عُذّبوا من أجل إيمانهم.</div></div>
+      <div class="pt green"><div class="pic">💎</div><div class="pt-fr">La fermeté : « Ahad »</div><div class="pt-ar">الثبات: «أحد أحد»</div><div class="hr"></div><div class="tx-fr">Sous la torture, Bilâl répète « Un ! Un ! ». Sumayya, première martyre.</div><div class="tx-ar">تحت العذاب يردّد بلال «أحد أحد»؛ وسميّة أول شهيدة.</div></div>
+    </div>
+    <div class="lecons"><h3>Leçons pour nos vies <span class="ar">دروس لحياتنا</span></h3><div class="fr">Dire la vérité a un prix ; la fermeté du cœur dépasse la force du corps ; honorer ceux qui ont souffert pour nous transmettre la foi.</div><div class="ar">للحقّ ثمن؛ ثبات القلب أقوى من قوة البدن؛ نُكرّم من تألّم ليبلّغنا الدين.</div></div>
+    <div class="eng"><h3>Mes engagements de la semaine · التزاماتي لهذا الأسبوع</h3><ul>
+      <li><input type="checkbox"><span class="txt"><span class="fr">J'assume ma foi sans complexe, avec sagesse.</span><span class="ar">أعتزّ بديني بحكمةٍ دون خجل.</span></span></li>
+      <li><input type="checkbox"><span class="txt"><span class="fr">Je tiens bon sur un principe même si c'est inconfortable.</span><span class="ar">أثبت على المبدأ ولو شقّ عليّ.</span></span></li>
+      <li><input type="checkbox"><span class="txt"><span class="fr">J'ai une pensée et une doua pour les croyants persécutés.</span><span class="ar">أدعو للمستضعفين من المؤمنين.</span></span></li>
+    </ul></div>
+    <div class="msg"><div class="lab">Message à retenir</div><p>Ta foi n'a pas besoin d'être criée, mais elle ne doit jamais être reniée.</p></div>
+    <div class="doua"><div class="v">اللّهُمَّ ثَبِّتْ قُلُوبَنَا عَلَى دِينِكَ</div><div class="t">« Ô Allah, affermis nos cœurs sur Ta religion. »</div></div>
+    <a class="totop" href="#top">↑ Retour au sommaire</a>
+  </article>
+
+  <!-- ===================== SÉANCE 6 ===================== -->
+  <article class="fiche" id="s6">
+    <div class="f-head"><div class="k">Séance 6</div><h2>« Lève-toi et avertis » : le début de l'appel</h2><div class="ar-h">«قم فأنذر»: بدء الدعوة</div></div>
+    <div class="cartouche">
+      <div class="v">يَا أَيُّهَا الْمُدَّثِّرُ ۝ قُمْ فَأَنذِرْ</div>
+      <div class="t">« Ô toi, le revêtu d'un manteau ! Lève-toi et avertis. »</div>
+      <div class="r">Sourate al-Muddaththir, 1-2</div>
+    </div>
+    <div class="accroche"><div class="side">Le repos est fini ; la mission commence, discrètement d'abord.</div><div class="side ar">انتهى وقت الدِّثار؛ بدأت المهمّة، سرًّا أولًا.</div></div>
+    <div class="points">
+      <div class="pt green"><div class="pic">🏠</div><div class="pt-fr">Dâr al-Arqam</div><div class="pt-ar">دار الأرقم</div><div class="hr"></div><div class="tx-fr">La première « école » de l'islam, à l'abri des regards.</div><div class="tx-ar">أول مدرسةٍ للإسلام، بعيدًا عن الأعين.</div></div>
+      <div class="pt gold"><div class="pic">🤝</div><div class="pt-fr">Les premiers croyants</div><div class="pt-ar">السابقون الأولون</div><div class="hr"></div><div class="tx-fr">Khadîja, Abû Bakr, 'Alî, Zayd… le premier noyau.</div><div class="tx-ar">خديجة، أبو بكر، عليّ، زيد… النواة الأولى.</div></div>
+      <div class="pt green"><div class="pic">🌱</div><div class="pt-fr">La da'wa par l'exemple</div><div class="pt-ar">الدعوة بالقدوة</div><div class="hr"></div><div class="tx-fr">On appelle d'abord ceux qu'on aime, par la confiance.</div><div class="tx-ar">يُدعى الأقربون أولًا، بالثقة والقدوة.</div></div>
+    </div>
+    <div class="lecons"><h3>Leçons pour nos vies <span class="ar">دروس لحياتنا</span></h3><div class="fr">Toute grande œuvre a des débuts modestes ; la qualité du noyau prime sur le nombre ; commencer la da'wa par soi et ses proches.</div><div class="ar">لكلّ عملٍ عظيمٍ بدايةٌ متواضعة؛ جودة النواة قبل العدد؛ تبدأ الدعوة بالنفس والأقربين.</div></div>
+    <div class="eng"><h3>Mes engagements de la semaine · التزاماتي لهذا الأسبوع</h3><ul>
+      <li><input type="checkbox"><span class="txt"><span class="fr">Je transmets un bien à une personne proche cette semaine.</span><span class="ar">أبلّغ خيرًا لقريبٍ منّي هذا الأسبوع.</span></span></li>
+      <li><input type="checkbox"><span class="txt"><span class="fr">Je soigne mon exemple avant mes paroles.</span><span class="ar">أُحسِّن قدوتي قبل أقوالي.</span></span></li>
+      <li><input type="checkbox"><span class="txt"><span class="fr">Je participe à un cercle de savoir régulier.</span><span class="ar">ألتزم بحلقة علمٍ منتظمة.</span></span></li>
+    </ul></div>
+    <div class="msg"><div class="lab">Message à retenir</div><p>Sois le premier convaincu de ce que tu transmets ; l'exemple parle plus fort que le discours.</p></div>
+    <div class="doua"><div class="v">اللّهُمَّ اجْعَلْنَا هُدَاةً مُهْتَدِينَ</div><div class="t">« Ô Allah, fais de nous des guides bien-guidés. »</div></div>
+    <a class="totop" href="#top">↑ Retour au sommaire</a>
+  </article>
+
+  <!-- ===================== SÉANCE 5 ===================== -->
+  <article class="fiche" id="s5">
+    <div class="f-head"><div class="k">Séance 5</div><h2>Hirâ' et la première Révélation : « Iqra' »</h2><div class="ar-h">غار حراء وأول الوحي: «اقرأ»</div></div>
+    <div class="cartouche">
+      <div class="v">اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ ۝ خَلَقَ الْإِنسَانَ مِنْ عَلَقٍ</div>
+      <div class="t">« Lis, au nom de ton Seigneur qui a créé, qui a créé l'homme d'une adhérence. »</div>
+      <div class="r">Sourate al-'Alaq, 1-2</div>
+    </div>
+    <div class="accroche"><div class="side">Le premier mot du Ciel à la terre : « Lis ».</div><div class="side ar">أول كلمةٍ من السماء إلى الأرض: «اقرأ».</div></div>
+    <div class="points">
+      <div class="pt green"><div class="pic">🏔️</div><div class="pt-fr">La retraite de Hirâ'</div><div class="pt-ar">خلوة حراء</div><div class="hr"></div><div class="tx-fr">Avant la mission, le recueillement et la méditation.</div><div class="tx-ar">قبل الرسالة، خلوةٌ وتأمّل.</div></div>
+      <div class="pt gold"><div class="pic">📖</div><div class="pt-fr">« Iqra' »</div><div class="pt-ar">«اقرأ»</div><div class="hr"></div><div class="tx-fr">Jibrîl apporte la Révélation : le savoir d'abord.</div><div class="tx-ar">جاء جبريل بالوحي: العلم أولًا.</div></div>
+      <div class="pt green"><div class="pic">🫂</div><div class="pt-fr">Le soutien de Khadîja</div><div class="pt-ar">تثبيت خديجة</div><div class="hr"></div><div class="tx-fr">« Jamais Allah ne t'humiliera. » Puis Waraqa confirme.</div><div class="tx-ar">«لن يخزيك الله أبدًا»، ثم أكّد ورقة.</div></div>
+    </div>
+    <div class="lecons"><h3>Leçons pour nos vies <span class="ar">دروس لحياتنا</span></h3><div class="fr">L'islam s'ouvre par le savoir ; se retirer parfois pour revenir plus fort ; un entourage qui rassure est une bénédiction.</div><div class="ar">يبدأ الإسلام بالعلم؛ نعتزل أحيانًا لنعود أقوى؛ المحيط المطمئن نعمة.</div></div>
+    <div class="eng"><h3>Mes engagements de la semaine · التزاماتي لهذا الأسبوع</h3><ul>
+      <li><input type="checkbox"><span class="txt"><span class="fr">Je lis le Coran chaque jour, même un peu.</span><span class="ar">أقرأ القرآن كل يوم ولو قليلًا.</span></span></li>
+      <li><input type="checkbox"><span class="txt"><span class="fr">J'apprends une chose utile de ma religion cette semaine.</span><span class="ar">أتعلّم مسألةً نافعةً من ديني هذا الأسبوع.</span></span></li>
+      <li><input type="checkbox"><span class="txt"><span class="fr">Je m'accorde un moment de silence et de dhikr.</span><span class="ar">أخصّص وقتًا للصمت والذكر.</span></span></li>
+    </ul></div>
+    <div class="msg"><div class="lab">Message à retenir</div><p>La première adoration, c'est d'apprendre. Un croyant ne cesse jamais de lire.</p></div>
+    <div class="doua"><div class="v">اللّهُمَّ عَلِّمْنَا مَا يَنْفَعُنَا وَانْفَعْنَا بِمَا عَلَّمْتَنَا</div><div class="t">« Ô Allah, enseigne-nous ce qui nous est utile et fais-nous profiter de ce que Tu nous as enseigné. »</div></div>
+    <a class="totop" href="#top">↑ Retour au sommaire</a>
+  </article>
+
+  <!-- ===================== SÉANCE 4 ===================== -->
+  <article class="fiche" id="s4">
+    <div class="f-head"><div class="k">Séance 4</div><h2>Khadîja : le foyer, premier socle de la mission</h2><div class="ar-h">خديجة: البيت أول سندٍ للرسالة</div></div>
+    <div class="cartouche">
+      <div class="v">وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</div>
+      <div class="t">« … et Il a mis entre vous affection et miséricorde. » (parmi Ses signes : les épouses auprès desquelles on trouve quiétude)</div>
+      <div class="r">Sourate ar-Rûm, 21</div>
+    </div>
+    <div class="accroche"><div class="side">Derrière la mission, un foyer qui apaise et qui porte.</div><div class="side ar">خلف الرسالة بيتٌ يُسكِن ويحمل.</div></div>
+    <div class="points">
+      <div class="pt green"><div class="pic">💛</div><div class="pt-fr">La première croyante</div><div class="pt-ar">أول من آمن</div><div class="hr"></div><div class="tx-fr">Khadîja croit sans hésiter, avant tous.</div><div class="tx-ar">آمنت خديجة دون تردّد، قبل الجميع.</div></div>
+      <div class="pt gold"><div class="pic">🏡</div><div class="pt-fr">Le foyer, un refuge</div><div class="pt-ar">البيت سكن</div><div class="hr"></div><div class="tx-fr">Soutien moral et matériel au cœur de l'épreuve.</div><div class="tx-ar">سندٌ معنويّ وماديّ في قلب المحنة.</div></div>
+      <div class="pt green"><div class="pic">🕊️</div><div class="pt-fr">Amour et fidélité</div><div class="pt-ar">الوفاء</div><div class="hr"></div><div class="tx-fr">Le Prophète ﷺ gardera son amour toute sa vie.</div><div class="tx-ar">ظلّ النبيّ ﷺ وفيًّا لحبّها طوال حياته.</div></div>
+    </div>
+    <div class="lecons"><h3>Leçons pour nos vies <span class="ar">دروس لحياتنا</span></h3><div class="fr">Le foyer est le premier socle de toute mission ; se soutenir dans le couple ; la fidélité honore même après la séparation.</div><div class="ar">البيت أول أساسٍ لكلّ رسالة؛ نتعاون بين الزوجين؛ الوفاء يُكرِّم حتى بعد الفراق.</div></div>
+    <div class="eng"><h3>Mes engagements de la semaine · التزاماتي لهذا الأسبوع</h3><ul>
+      <li><input type="checkbox"><span class="txt"><span class="fr">Je dis un mot de reconnaissance à mon conjoint / ma famille.</span><span class="ar">أقول كلمة امتنانٍ لأهلي.</span></span></li>
+      <li><input type="checkbox"><span class="txt"><span class="fr">J'apaise mon foyer avant de sortir faire le bien dehors.</span><span class="ar">أُسكِّن بيتي قبل أن أخرج للخير.</span></span></li>
+      <li><input type="checkbox"><span class="txt"><span class="fr">Je garde la fidélité en paroles et en actes.</span><span class="ar">أحفظ الوفاء قولًا وفعلًا.</span></span></li>
+    </ul></div>
+    <div class="msg"><div class="lab">Message à retenir</div><p>Un foyer en paix est la première force d'un croyant. Commence le bien chez toi.</p></div>
+    <div class="doua"><div class="v">اللّهُمَّ اجْعَلْ بُيُوتَنَا سَكَنًا وَمَوَدَّةً وَرَحْمَةً</div><div class="t">« Ô Allah, fais de nos foyers quiétude, affection et miséricorde. »</div></div>
+    <a class="totop" href="#top">↑ Retour au sommaire</a>
+  </article>
+
+  <!-- ===================== SÉANCE 3 ===================== -->
+  <article class="fiche" id="s3">
+    <div class="f-head"><div class="k">Séance 3</div><h2>Al-Amîn : la confiance avant le titre</h2><div class="ar-h">الأمين: الثقة قبل اللقب</div></div>
+    <div class="cartouche">
+      <div class="v">وَإِنَّكَ لَعَلَىٰ خُلُقٍ عَظِيمٍ</div>
+      <div class="t">« Et tu es certes d'une moralité éminente. »</div>
+      <div class="r">Sourate al-Qalam, 4</div>
+    </div>
+    <div class="accroche"><div class="side">Avant d'être Prophète, il était déjà « le digne de confiance ».</div><div class="side ar">قبل النبوّة كان «الأمين».</div></div>
+    <div class="points">
+      <div class="pt green"><div class="pic">🤲</div><div class="pt-fr">Al-Amîn, as-Sâdiq</div><div class="pt-ar">الأمين الصادق</div><div class="hr"></div><div class="tx-fr">Même ses adversaires lui confiaient leurs biens.</div><div class="tx-ar">حتى خصومه ائتمنوه على أموالهم.</div></div>
+      <div class="pt gold"><div class="pic">⚖️</div><div class="pt-fr">La Pierre noire</div><div class="pt-ar">الحجر الأسود</div><div class="hr"></div><div class="tx-fr">Il évite une guerre par la sagesse : le manteau porté par tous.</div><div class="tx-ar">منع حربًا بالحكمة: الرداء يحمله الجميع.</div></div>
+      <div class="pt green"><div class="pic">🛡️</div><div class="pt-fr">Hilf al-Fudûl</div><div class="pt-ar">حلف الفضول</div><div class="hr"></div><div class="tx-fr">Jeune, il s'engage pour défendre l'opprimé.</div><div class="tx-ar">شابًّا، التزم بنصرة المظلوم.</div></div>
+    </div>
+    <div class="lecons"><h3>Leçons pour nos vies <span class="ar">دروس لحياتنا</span></h3><div class="fr">La confiance se bâtit avant les titres ; la sagesse désamorce les conflits ; défendre la justice dès que possible.</div><div class="ar">الثقة تُبنى قبل الألقاب؛ الحكمة تنزع فتيل النزاع؛ ننصر العدل ما استطعنا.</div></div>
+    <div class="eng"><h3>Mes engagements de la semaine · التزاماتي لهذا الأسبوع</h3><ul>
+      <li><input type="checkbox"><span class="txt"><span class="fr">Je tiens ma parole, même quand c'est coûteux.</span><span class="ar">أفي بوعدي ولو كلّفني.</span></span></li>
+      <li><input type="checkbox"><span class="txt"><span class="fr">Je règle un désaccord par la sagesse, pas l'ego.</span><span class="ar">أحلّ خلافًا بالحكمة لا بالهوى.</span></span></li>
+      <li><input type="checkbox"><span class="txt"><span class="fr">Je prends la défense d'une personne lésée.</span><span class="ar">أنصر مظلومًا.</span></span></li>
+    </ul></div>
+    <div class="msg"><div class="lab">Message à retenir</div><p>Ta réputation, c'est ta parole tenue. Sois un Amîn là où tu es.</p></div>
+    <div class="doua"><div class="v">اللّهُمَّ حَسِّنْ أَخْلَاقَنَا كَمَا حَسَّنْتَ خَلْقَنَا</div><div class="t">« Ô Allah, embellis notre caractère comme Tu as embelli notre création. »</div></div>
+    <a class="totop" href="#top">↑ Retour au sommaire</a>
+  </article>
+
+  <!-- ===================== SÉANCE 2 ===================== -->
+  <article class="fiche" id="s2">
+    <div class="f-head"><div class="k">Séance 2</div><h2>Une naissance dans l'épreuve : l'orphelin que Dieu a pris en charge</h2><div class="ar-h">مولدٌ في الابتلاء: اليتيم الذي رعاه الله</div></div>
+    <div class="cartouche">
+      <div class="v">أَلَمْ يَجِدْكَ يَتِيمًا فَآوَىٰ ۝ وَوَجَدَكَ ضَالًّا فَهَدَىٰ</div>
+      <div class="t">« Ne t'a-t-Il pas trouvé orphelin ? Alors Il t'a accueilli. Et Il t'a trouvé égaré ? Alors Il t'a guidé. »</div>
+      <div class="r">Sourate ad-Duhâ, 6-7</div>
+    </div>
+    <div class="accroche"><div class="side">Orphelin très tôt, mais jamais seul : Allah veille.</div><div class="side ar">يتيمًا منذ الصغر، لكنه لم يكن وحده: الله يرعاه.</div></div>
+    <div class="points">
+      <div class="pt green"><div class="pic">🤍</div><div class="pt-fr">L'orphelin</div><div class="pt-ar">اليتيم</div><div class="hr"></div><div class="tx-fr">Père avant la naissance, mère à six ans, grand-père à huit.</div><div class="tx-ar">فقد أباه قبل مولده، وأمه في السادسة، وجدّه في الثامنة.</div></div>
+      <div class="pt gold"><div class="pic">🐑</div><div class="pt-fr">Halîma et le désert</div><div class="pt-ar">حليمة والبادية</div><div class="hr"></div><div class="tx-fr">Allaité chez les Banû Sa'd : santé, langue pure, force.</div><div class="tx-ar">رُضِع في بني سعد: صحةٌ ولغةٌ فصيحة.</div></div>
+      <div class="pt green"><div class="pic">👐</div><div class="pt-fr">La charge de Dieu</div><div class="pt-ar">كفالة الله</div><div class="hr"></div><div class="tx-fr">Abû Tâlib le protège ; la Providence l'élève.</div><div class="tx-ar">كفله أبو طالب، ورعته العناية الإلهية.</div></div>
+    </div>
+    <div class="lecons"><h3>Leçons pour nos vies <span class="ar">دروس لحياتنا</span></h3><div class="fr">L'épreuve précoce forge les grandes âmes ; Allah n'abandonne jamais ; honorer et protéger les orphelins.</div><div class="ar">الابتلاء المبكر يصنع النفوس العظيمة؛ الله لا يتخلّى أبدًا؛ نُكرم اليتامى ونحميهم.</div></div>
+    <div class="eng"><h3>Mes engagements de la semaine · التزاماتي لهذا الأسبوع</h3><ul>
+      <li><input type="checkbox"><span class="txt"><span class="fr">Je prends soin d'un orphelin ou j'aide une œuvre pour eux.</span><span class="ar">أرعى يتيمًا أو أدعم عملًا لهم.</span></span></li>
+      <li><input type="checkbox"><span class="txt"><span class="fr">Je rends grâce pour les bienfaits cachés de ma vie.</span><span class="ar">أشكر النعم الخفيّة في حياتي.</span></span></li>
+      <li><input type="checkbox"><span class="txt"><span class="fr">Je console une personne qui se sent seule.</span><span class="ar">أواسي من يشعر بالوحدة.</span></span></li>
+    </ul></div>
+    <div class="msg"><div class="lab">Message à retenir</div><p>Celui qu'Allah prend en charge n'est jamais orphelin. Sois une main tendue pour les plus fragiles.</p></div>
+    <div class="doua"><div class="v">اللّهُمَّ اكْفِ الْأَيْتَامَ وَاجْبُرْ قُلُوبَ الْمُنْكَسِرِينَ</div><div class="t">« Ô Allah, prends en charge les orphelins et répare les cœurs brisés. »</div></div>
+    <a class="totop" href="#top">↑ Retour au sommaire</a>
+  </article>
+
+  <!-- ===================== SÉANCE 1 ===================== -->
+  <article class="fiche" id="s1">
+    <div class="f-head"><div class="k">Séance 1</div><h2>L'Arabie avant la lumière : pourquoi un Messager ?</h2><div class="ar-h">جزيرة العرب قبل النور: لماذا رسول؟</div></div>
+    <div class="cartouche">
+      <div class="v">لَقَدْ مَنَّ اللَّهُ عَلَى الْمُؤْمِنِينَ إِذْ بَعَثَ فِيهِمْ رَسُولًا مِّنْ أَنفُسِهِمْ</div>
+      <div class="t">« Allah a très certainement fait une faveur aux croyants lorsqu'Il a envoyé parmi eux un Messager issu d'eux-mêmes. »</div>
+      <div class="r">Sourate Âl 'Imrân, 164</div>
+    </div>
+    <div class="accroche"><div class="side">Dans la nuit de l'ignorance, Allah allume une lumière.</div><div class="side ar">في ظلمة الجاهلية، أوقد الله نورًا.</div></div>
+    <div class="points">
+      <div class="pt green"><div class="pic">🕳️</div><div class="pt-fr">La jâhiliyya</div><div class="pt-ar">الجاهلية</div><div class="hr"></div><div class="tx-fr">Idolâtrie, injustice, filles enterrées vivantes.</div><div class="tx-ar">أصنامٌ وظلمٌ ووأدُ البنات.</div></div>
+      <div class="pt gold"><div class="pic">🌟</div><div class="pt-fr">Pourquoi un Messager ?</div><div class="pt-ar">لماذا رسول؟</div><div class="hr"></div><div class="tx-fr">Pour relever l'homme et rétablir le tawhîd.</div><div class="tx-ar">ليرفع الإنسان ويعيد التوحيد.</div></div>
+      <div class="pt green"><div class="pic">🤍</div><div class="pt-fr">Une miséricorde</div><div class="pt-ar">رحمة للعالمين</div><div class="hr"></div><div class="tx-fr">Il n'est envoyé qu'en miséricorde pour les mondes.</div><div class="tx-ar">وما أُرسل إلا رحمةً للعالمين.</div></div>
+    </div>
+    <div class="lecons"><h3>Leçons pour nos vies <span class="ar">دروس لحياتنا</span></h3><div class="fr">La jâhiliyya est aussi un état du cœur ; reconnaître le bienfait de la guidance ; la vraie grandeur, c'est la justice et le tawhîd.</div><div class="ar">الجاهلية حالةُ قلبٍ أيضًا؛ نعرف قدر نعمة الهداية؛ العظمة الحقّة في العدل والتوحيد.</div></div>
+    <div class="eng"><h3>Mes engagements de la semaine · التزاماتي لهذا الأسبوع</h3><ul>
+      <li><input type="checkbox"><span class="txt"><span class="fr">Je remercie Allah d'être né dans la lumière de l'islam.</span><span class="ar">أشكر الله على نعمة الإسلام.</span></span></li>
+      <li><input type="checkbox"><span class="txt"><span class="fr">Je corrige une habitude « jâhilî » en moi (colère, orgueil…).</span><span class="ar">أصحّح عادةً جاهليةً فيّ (غضب، كبر…).</span></span></li>
+      <li><input type="checkbox"><span class="txt"><span class="fr">J'apprends un épisode de la Sîra et je le partage.</span><span class="ar">أتعلّم موقفًا من السيرة وأنشره.</span></span></li>
+    </ul></div>
+    <div class="msg"><div class="lab">Message à retenir</div><p>Mesure le cadeau de la guidance : des millions ont vécu sans cette lumière que tu reçois chaque jour.</p></div>
+    <div class="doua"><div class="v">اللّهُمَّ أَخْرِجْنَا مِنَ الظُّلُمَاتِ إِلَى النُّورِ</div><div class="t">« Ô Allah, fais-nous sortir des ténèbres vers la lumière. »</div></div>
+    <a class="totop" href="#top">↑ Retour au sommaire</a>
+  </article>
+
+  <!-- ===================== FEMMES DE LUMIÈRE ===================== -->
+  <section id="femmes">
+    <svg class="band" preserveAspectRatio="none" aria-hidden="true" style="margin-top:8px;border-radius:8px"><rect width="100%" height="100%" fill="url(#mosaic)"/></svg>
+    <div class="fdl-head">
+      <div class="k">Série d'ouverture</div>
+      <h2>Femmes de lumière</h2>
+      <div class="ar-h">نساءٌ من نور</div>
+      <p>Les portraits courts qui ouvrent chaque séance.</p>
+    </div>
+
+    <article class="fdl">
+      <div class="fh"><span class="fr">1 · Âsiya, femme de Pharaon</span><span class="ar">آسية امرأة فرعون</span></div>
+      <div class="cartouche">
+        <div class="v">رَبِّ ابْنِ لِي عِندَكَ بَيْتًا فِي الْجَنَّةِ</div>
+        <div class="t">« Seigneur, construis-moi auprès de Toi une maison au Paradis. » (exemple donné aux croyants)</div>
+        <div class="r">Sourate at-Tahrîm, 11</div>
+      </div>
+      <div class="tx"><div class="s">Au cœur de la tyrannie, elle choisit la foi et demande la demeure éternelle.</div><div class="s ar">في قلب الطغيان، اختارت الإيمان وسألت دار الخلود.</div></div>
+    </article>
+
+    <article class="fdl">
+      <div class="fh"><span class="fr">2 · Maryam bint 'Imrân</span><span class="ar">مريم بنت عمران</span></div>
+      <div class="cartouche">
+        <div class="v">إِنَّ اللَّهَ اصْطَفَاكِ وَطَهَّرَكِ وَاصْطَفَاكِ عَلَىٰ نِسَاءِ الْعَالَمِينَ</div>
+        <div class="t">« Ô Maryam, Allah t'a élue et purifiée ; Il t'a élue au-dessus des femmes des mondes. »</div>
+        <div class="r">Sourate Âl 'Imrân, 42</div>
+      </div>
+      <div class="tx"><div class="s">Modèle de pureté, de chasteté et de confiance totale en Allah.</div><div class="s ar">مثالٌ في الطهر والعفّة والتوكّل على الله.</div></div>
+    </article>
+
+    <article class="fdl">
+      <div class="fh"><span class="fr">3 · 'Â'isha, Mère des croyants</span><span class="ar">عائشة أمّ المؤمنين</span></div>
+      <div class="cartouche">
+        <div class="v">فَضْلُ عَائِشَةَ عَلَى النِّسَاءِ كَفَضْلِ الثَّرِيدِ عَلَى سَائِرِ الطَّعَامِ</div>
+        <div class="t">« Le mérite de 'Â'isha sur les femmes est comme le mérite du tharîd sur les autres mets. »</div>
+        <div class="r">al-Bukhârî · Muslim</div>
+      </div>
+      <div class="tx"><div class="s">La savante de l'Umma : une immense part de la science prophétique nous vient d'elle.</div><div class="s ar">عالمة الأمّة: نُقل عنها علمٌ عظيم من السنّة.</div></div>
+    </article>
+
+    <article class="fdl">
+      <div class="fh"><span class="fr">4 · Hafsa bint 'Umar</span><span class="ar">حفصة بنت عمر</span></div>
+      <div class="cartouche">
+        <div class="v">إِنَّهَا صَوَّامَةٌ قَوَّامَةٌ، وَإِنَّهَا زَوْجَتُكَ فِي الْجَنَّةِ</div>
+        <div class="t">Jibrîl dit au Prophète ﷺ : « Elle jeûne et prie beaucoup, et elle est ton épouse au Paradis. »</div>
+        <div class="r">Abû Dâwud · al-Hâkim</div>
+      </div>
+      <div class="tx"><div class="s">Gardienne du premier recueil du Coran (le Mushaf) ; elle savait lire et écrire.</div><div class="s ar">حافظة أول مصحف؛ كانت تقرأ وتكتب.</div></div>
+    </article>
+
+    <article class="fdl">
+      <div class="fh"><span class="fr">5 · Umm Salama</span><span class="ar">أمّ سلمة</span></div>
+      <div class="cartouche">
+        <div class="v">إِنَّ الْمُسْلِمِينَ وَالْمُسْلِمَاتِ وَالْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ</div>
+        <div class="t">« Les musulmans et les musulmanes, les croyants et les croyantes… » (Allah leur a préparé pardon et immense récompense)</div>
+        <div class="r">Sourate al-Ahzâb, 35</div>
+      </div>
+      <div class="tx"><div class="s">Patience dans l'épreuve, du'â qui transforme le malheur, et sagesse d'une femme consultée (à Hudaybiyya).</div><div class="s ar">صبرٌ في البلاء، ودعاءٌ يقلب المصيبة خيرًا، وحكمة امرأةٍ استُشيرت يوم الحديبية.</div></div>
+    </article>
+    <a class="totop" href="#top">↑ Retour au sommaire</a>
+  </section>
+
+</main>
+
+<svg class="band" preserveAspectRatio="none" aria-hidden="true"><rect width="100%" height="100%" fill="url(#mosaic)"/></svg>
+<footer class="gut wrap">
+  <div class="ar">وَصَلَّى اللَّهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ</div>
+  La Sîra dans nos vies · Brahim Saadan
+</footer>
+</body>
+</html>
